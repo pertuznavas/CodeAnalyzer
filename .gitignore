@@ -1,0 +1,58 @@
+# .NET
+bin/
+obj/
+
+# User-specific files
+.vs/
+.idea/
+.vscode/
+
+# ASP.NET Core logs
+*.log
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# JetBrains Rider files
+.idea/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+# .NET Core SDK
+global.json
+
+# Npm
+node_modules/
+
+# Coverage directory used by tools like Coverlet
+coverage/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# macOS
+.DS_Store
+
+# Windows Installer files
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Build directories
+dist/
+out/
+/.github/git-commit-instructions.md
+
+# Publish profiles (contain local paths)
+*.pubxml

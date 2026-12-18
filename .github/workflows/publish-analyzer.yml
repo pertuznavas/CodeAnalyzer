@@ -1,0 +1,56 @@
+name: Publish CodeAnalyzer Package
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore solution
+        run: dotnet restore
+
+      - name: Run tests
+        run: dotnet test CodeAnalyzer.Tests/CodeAnalyzer.Tests.csproj --configuration Release --no-restore
+
+      - name: Build analyzer project
+        run: dotnet build CodeAnalyzer/CodeAnalyzer.csproj --configuration Release --no-restore
+
+      - name: Build code fixes project
+        run: dotnet build CodeAnalyzer.CodeFixes/CodeAnalyzer.CodeFixes.csproj --configuration Release --no-restore
+
+      - name: Build pack project
+        run: dotnet build CodeAnalyzer.Pack/CodeAnalyzer.Pack.csproj --configuration Release --no-restore
+
+      - name: Show analyzer outputs
+        run: |
+          ls -R CodeAnalyzer/bin/Release || true
+          ls -R CodeAnalyzer.CodeFixes/bin/Release || true
+          ls -R CodeAnalyzer.Pack/bin/Release || true
+
+      - name: Pack NuGet package
+        run: dotnet pack CodeAnalyzer.Pack/CodeAnalyzer.Pack.csproj --configuration Release --no-build --output ./artifacts /p:Version=${GITHUB_REF_NAME#v}
+
+      - name: Show generated package
+        run: ls -R ./artifacts
+
+      - name: Add GitHub Packages source
+        run: dotnet nuget add source --username ${{ github.actor }} --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/pertuznavas/index.json"
+
+      - name: Publish package to GitHub Packages
+        run: dotnet nuget push "./artifacts/*.nupkg" --source github --skip-duplicate

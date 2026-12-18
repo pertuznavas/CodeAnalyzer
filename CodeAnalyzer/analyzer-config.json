@@ -1,0 +1,254 @@
+﻿{
+  // Permite apagar completamente el analyzer.
+  // false -> no aplica ninguna regla, aunque una regla individual esté Enabled=true.
+  "Enabled": true,
+
+  // Severidad global por defecto para reglas no configuradas individualmente.
+  // Valores: "Hidden" | "Suggestion" | "Warning" | "Error"
+  "DefaultSeverity": "Warning",
+
+  // Ámbito GLOBAL donde aplica el analyzer.
+  // Si se deja vacío, aplica a todo el proyecto.
+  // Soporta fragmentos simples y globs igual que ExcludePaths.
+  // Ejemplos:
+  //   "Modules/CarteraActiva"
+  //   "Modules/AuditLog"
+  "IncludePaths": [
+    // "Modules/CarteraActiva",
+    // "Modules/AuditLog"
+  ],
+
+  // Rutas excluidas GLOBALMENTE para todas las reglas.
+  // Soporta dos modos:
+  //   - fragmentos simples de ruta (case-insensitive)
+  //   - globs con * y ?, y ** para cruzar carpetas
+  // Usar / o \ indistintamente.
+  // Ejemplos:
+  //   "Migrations"        → excluye cualquier archivo cuya ruta contenga "Migrations"
+  //   "obj/"              → excluye carpeta obj
+  //   "Generated"         → excluye carpetas o archivos que contengan "Generated"
+  //   "Modules/*/*DependencyInjector.cs" → excluye DependencyInjector por módulo en un solo nivel
+  //   "Modules/**/*DependencyInjector.cs" → excluye DependencyInjector aunque haya subcarpetas
+  "ExcludePaths": [
+    "Config/Database/Migrations",
+    "Config/Entities/Wrappers/ServiceResult.cs",
+    "Config/Utils"
+    // "obj/",
+    // "Generated"
+  ],
+
+  // Opciones avanzadas compartidas entre varias reglas.
+  "SharedRuleOptions": {
+    "MeaninglessNameRules": {
+      "ForbiddenNames": [ "item", "output", "input", "table", "row", "column", "tabla", "fila", "columna" ]
+    }
+  },
+
+  "Rules": [
+    {
+      "RuleId": "CA001",
+      "Severity": "Warning",
+      "Enabled": true,
+      // Ámbito solo para esta regla. Si se define, se intersecta con IncludePaths global.
+      // "IncludePaths": ["Modules/CarteraActiva/Controllers"],
+      // Exclusiones solo para esta regla (además de las globales):
+      // "ExcludePaths": ["LegacyModule", "Scaffolding"]
+    },
+    {
+      "RuleId": "CA002",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA003",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA004",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA005",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA006",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA007",
+      "Severity": "Warning",
+      "Enabled": true,
+      "ExcludePaths": [ "Modules/AuditLogs" ]
+    },
+    {
+      "RuleId": "CA008",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA009",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA010",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA011",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA012",
+      "Severity": "Error",
+      "Enabled": true,
+      "ExcludePaths": [ "Config/Entities/Bases" ]
+    },
+    {
+      "RuleId": "CA013",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA014",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA015",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA016",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA017",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA018",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA019",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA020",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA021",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA022",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA023",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA024",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA025",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA026",
+      "Severity": "Error",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA027",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA028",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA029",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA030",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA031",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA032",
+      "Severity": "Suggestion",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA033",
+      "Severity": "Warning",
+      "Enabled": true,
+      "ExcludePaths": [ "Modules/*/*DependencyInjector.cs", "Modules/*/Controllers/*Controller.cs", "Config/Database/Configurations" ]
+    },
+    {
+      "RuleId": "CA034",
+      "Severity": "Warning",
+      "Enabled": true
+    },
+    {
+      "RuleId": "CA035",
+      "Severity": "Warning",
+      "Enabled": true,
+      "ExcludePaths": [ "Config/Database", "Modules/Macroeconomicas/Enums/Macroeconomica.cs" ]
+    }
+  ],
+
+  // Opciones avanzadas específicas por RuleId.
+  // Solo agréguelas cuando una regla necesite configuración extra.
+  "RuleOptions": {
+    "CA001": {
+      // true  -> usa la lista interna y además agrega estos nombres.
+      // false -> reemplaza por completo la lista interna.
+      "UseDefaultForbiddenNames": true,
+      "ForbiddenNames": []
+    },
+    "CA033": {
+      // true  -> también reporta tipos public.
+      // false -> omite tipos public y solo reporta tipos no public.
+      "ReportPublicTypes": true
+    },
+    "CA034": {
+      "UseDefaultForbiddenNames": true,
+      "ForbiddenNames": [],
+      "AnalyzeProperties": true,
+      "AnalyzeFields": true
+    }
+  }
+}

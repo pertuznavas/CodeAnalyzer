@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CodeAnalyzer.CodeFixes/CodeAnalyzer.CodeFixes.csproj" Id="92435103-6867-4dbe-bbbb-5869f1f02105" />
+  <Project Path="CodeAnalyzer.Pack/CodeAnalyzer.Pack.csproj" Id="fc5f7e52-3080-4f59-bf4a-7a71bf7c4bd9" />
+  <Project Path="CodeAnalyzer.Tests/CodeAnalyzer.Tests.csproj" />
+  <Project Path="CodeAnalyzer/CodeAnalyzer.csproj" />
+</Solution>
